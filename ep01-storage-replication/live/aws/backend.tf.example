@@ -1,0 +1,11 @@
+# Production: keep state in a locked, versioned, encrypted S3 bucket instead of on a laptop.
+# Copy to backend.tf, fill in, then run: terraform init -migrate-state
+terraform {
+  backend "s3" {
+    bucket       = "skytech-terraform-state-CHANGE-ME"
+    key          = "ep01/aws/terraform.tfstate"
+    region       = "ca-central-1"
+    encrypt      = true
+    use_lockfile = true # S3-native locking (Terraform >= 1.10)
+  }
+}

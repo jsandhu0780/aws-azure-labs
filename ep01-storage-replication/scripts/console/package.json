@@ -1,0 +1,7 @@
+{
+  "name": "skytech-ep01-console-shots",
+  "private": true,
+  "type": "module",
+  "description": "Records AWS console and Azure portal proof shots for Episode 1",
+  "dependencies": { "playwright": "^1.56.0" }
+}

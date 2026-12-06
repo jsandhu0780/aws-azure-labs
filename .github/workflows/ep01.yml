@@ -1,0 +1,53 @@
+name: ep01-storage-replication
+on:
+  pull_request:
+    paths: ['ep01-storage-replication/**', '.github/workflows/ep01.yml']
+  push:
+    branches: [main]
+    paths: ['ep01-storage-replication/**', '.github/workflows/ep01.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ep01-storage-replication
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+
+      - name: Format
+        run: terraform fmt -check -recursive
+
+      - name: Validate
+        run: |
+          for d in live/aws live/azure; do
+            terraform -chdir=$d init -backend=false -input=false
+            terraform -chdir=$d validate
+          done
+
+      - uses: terraform-linters/setup-tflint@v4
+      - name: TFLint
+        run: |
+          tflint --init --config "$GITHUB_WORKSPACE/ep01-storage-replication/.tflint.hcl"
+          for d in modules/* live/*; do tflint --chdir=$d --config "$GITHUB_WORKSPACE/ep01-storage-replication/.tflint.hcl"; done
+
+      - name: Checkov (security scan)
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: ep01-storage-replication
+          framework: terraform
+          config_file: ep01-storage-replication/.checkov.yaml
+
+      - name: ShellCheck
+        run: shellcheck -x scripts/*.sh
+
+# Deploying from CI: add a separate workflow that uses GitHub OIDC
+# (aws-actions/configure-aws-credentials with role-to-assume, azure/login with
+# federated credentials) so no cloud secrets are stored in GitHub. See docs/RUNBOOK.md.

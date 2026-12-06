@@ -1,0 +1,11 @@
+# Production: remote state in a separate, locked-down storage account (Entra ID auth).
+# Copy to backend.tf, fill in, then run: terraform init -migrate-state
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "rg-terraform-state"
+    storage_account_name = "skytechtfstateCHANGEME"
+    container_name       = "tfstate"
+    key                  = "ep01/azure/terraform.tfstate"
+    use_azuread_auth     = true
+  }
+}

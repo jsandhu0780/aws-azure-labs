@@ -1,0 +1,15 @@
+# Intentional, documented exceptions. Every skip has a reason; revisit each season.
+skip-check:
+  - CKV_AWS_356   # KMS key policy: "*" resource in a key policy means "this key" (AWS standard)
+  - CKV_AWS_109   # same: key policy admin statement
+  - CKV_AWS_111   # same: key policy admin statement
+  - CKV_AWS_18    # S3 server access logs: audit via CloudTrail data events (Episode 6, monitoring)
+  - CKV2_AWS_62   # S3 event notifications: not needed for a backup bucket
+  - CKV_AZURE_112 # HSM-backed key: needs Premium Key Vault; software keys meet most SMB requirements
+  - CKV_AZURE_40  # key expiration: handled by rotation_policy (auto-rotate before 1-year expiry)
+  - CKV_AZURE_206 # GRS: replaced by object replication to Canada East (+ ZRS primary in prod)
+  - CKV_AZURE_33  # queue logging: queue service unused
+  - CKV2_AZURE_21 # blob read logging: enabled via azurerm_monitor_diagnostic_setting (false positive)
+  - CKV_AZURE_59  # public network access: firewall default Deny + allowed IPs; private endpoints in prod
+  - CKV_AZURE_189 # Key Vault public access: firewall default Deny; private endpoint added in Episode 5
+  - CKV2_AZURE_32 # Key Vault private endpoint: Episode 5 (VPN/private networking)
