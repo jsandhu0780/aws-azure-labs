@@ -1,0 +1,13 @@
+# Local production material: never published
+HANDOFF.md
+*.zip
+.DS_Store
+ep00-account-setup/screens/
+ep00-account-setup/voiceover/
+ep00-account-setup/thumbnails/
+ep00-account-setup/recordings/
+ep00-account-setup/edit/
+ep00-account-setup/NARRATION.md
+ep00-account-setup/*.mp4
+ep01-storage-replication/docs/HANDOFF.md
+ep01-storage-replication/docs/README-before-public.md
